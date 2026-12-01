@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PublicHeader } from "@/components/layout/PublicHeader"
 import { Footer } from "@/components/layout/Footer"
-import { RecentPayoutsStrip } from "@/components/trust/RecentPayoutsStrip"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { formatCurrency } from "@/lib/utils"
 
@@ -330,9 +329,6 @@ export default async function LandingPage() {
             </div>
           </div>
         </section>
-
-        {/* ─── Real Verified Payouts / Guarantee Strip ─────────────────────── */}
-        <RecentPayoutsStrip />
 
         {/* ─── Four Ways to Earn (Editorial Bands) ─────────────────────────── */}
         <section className="py-20 sm:py-24 px-4 sm:px-6 border-b border-border">
