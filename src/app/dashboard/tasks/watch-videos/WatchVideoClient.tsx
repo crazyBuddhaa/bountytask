@@ -32,6 +32,7 @@ interface Props {
   task: Task
   onClaimed: () => void
   onSkip?: () => void
+  fullscreen?: boolean
 }
 
 function extractVideoId(url: string): string {
@@ -41,11 +42,25 @@ function extractVideoId(url: string): string {
   return match?.[1] ?? ""
 }
 
-export default function WatchVideoClient({ task, onClaimed, onSkip }: Props) {
+export default function WatchVideoClient({ task, onClaimed, onSkip, fullscreen = false }: Props) {
   if (task.has_secret_code) {
-    return <SecretCodeVideoTask task={task} onClaimed={onClaimed} onSkip={onSkip} />
+    return (
+      <SecretCodeVideoTask
+        task={task}
+        onClaimed={onClaimed}
+        onSkip={onSkip}
+        fullscreen={fullscreen}
+      />
+    )
   }
-  return <EmbeddedVideoTask task={task} onClaimed={onClaimed} onSkip={onSkip} />
+  return (
+    <EmbeddedVideoTask
+      task={task}
+      onClaimed={onClaimed}
+      onSkip={onSkip}
+      fullscreen={fullscreen}
+    />
+  )
 }
 
 /**
