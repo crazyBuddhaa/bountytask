@@ -65,7 +65,7 @@ function Header() {
           <Youtube className="w-6 h-6 text-red-500" /> Watch &amp; Earn
         </h1>
         <p className="text-muted-foreground text-sm mt-1">
-          Watch videos to the end and earn ₦ instantly — one reward per video.
+          Swipe left or right to switch videos, watch to unlock, and earn ₦ instantly.
         </p>
       </div>
       <Badge variant="outline" className="whitespace-nowrap shrink-0">
