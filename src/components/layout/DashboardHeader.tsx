@@ -49,8 +49,16 @@ export function DashboardHeader({ user, balance, unreadCount = 0, currentTier }:
     router.refresh()
   }
 
+  const stopAdBubble = (e: React.SyntheticEvent) => e.stopPropagation()
+
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm">
+    <header
+      className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm"
+      onClick={stopAdBubble}
+      onMouseDown={stopAdBubble}
+      onPointerDown={stopAdBubble}
+      onTouchStart={stopAdBubble}
+    >
       <div className="flex h-16 items-center gap-2 sm:gap-4 px-4 lg:px-6">
         {/* Mobile menu */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -59,7 +67,14 @@ export function DashboardHeader({ user, balance, unreadCount = 0, currentTier }:
               <Menu className="w-5 h-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-64">
+          <SheetContent
+            side="left"
+            className="p-0 w-64"
+            onClick={stopAdBubble}
+            onMouseDown={stopAdBubble}
+            onPointerDown={stopAdBubble}
+            onTouchStart={stopAdBubble}
+          >
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <DashboardSidebar mobile onNavigate={() => setMobileOpen(false)} />
           </SheetContent>

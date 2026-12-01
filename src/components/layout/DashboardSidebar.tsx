@@ -73,6 +73,9 @@ export function DashboardSidebar({ mobile = false, onNavigate }: DashboardSideba
       // Next.js <Link> handles navigation at the component level before
       // bubbling, so routing is completely unaffected.
       onClick={(e) => e.stopPropagation()}
+      onMouseDown={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
     >
       <div className="p-6 border-b">
         <Link href="/dashboard" onClick={onNavigate} className="flex items-center gap-2">
