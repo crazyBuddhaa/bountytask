@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatCurrency, formatDate } from "@/lib/utils"
+import { YouTubeImportDialog } from "@/components/admin/YouTubeImportDialog"
 import type { Task, SocialPlatform, SocialAction } from "@/types"
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -364,9 +365,12 @@ export default function AdminTasksPage() {
           <h1 className="text-2xl font-bold">Tasks</h1>
           <p className="text-muted-foreground text-sm mt-1">{total.toLocaleString()} tasks</p>
         </div>
-        <Button variant="gradient" size="sm" onClick={openNew}>
-          <Plus className="w-4 h-4" /> New Task
-        </Button>
+        <div className="flex items-center gap-2">
+          <YouTubeImportDialog onImported={fetchTasks} />
+          <Button variant="gradient" size="sm" onClick={openNew}>
+            <Plus className="w-4 h-4" /> New Task
+          </Button>
+        </div>
       </div>
 
       <div className="flex gap-3">

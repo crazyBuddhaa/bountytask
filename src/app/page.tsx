@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PublicHeader } from "@/components/layout/PublicHeader"
@@ -427,6 +428,21 @@ export default async function LandingPage() {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+
+                <figure className="mt-7">
+                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-border bg-muted">
+                    <Image
+                      src="/images/naira-payout.png"
+                      alt="Real Naira payouts on BountyTask"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="text-[11px] text-muted-foreground mt-2">
+                    Settled in Naira and paid directly to Paystack-verified Nigerian bank accounts.
+                  </figcaption>
+                </figure>
               </div>
 
               <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-8 gap-y-8">
